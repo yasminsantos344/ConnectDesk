@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets</title>
+
+    <link rel="stylesheet" href="/css/tickets.css">
+
+    <script src="https://kit.fontawesome.com/4b7f2b17a4.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app">
+
+<!--Usuario(Suporte) com todas as permições-->
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="/assets/logo.png" class="img_logo">
+      </div>
+
+      <nav class="nav">
+        <a href="/screen/dashboard.html" class="nav-item" data-page="dashboard">
+          <span class="nav-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
+        </a>
+        <a href="/screen/tickets.html" class="nav-item active" data-page="tickets">
+          <span class="nav-icon"><i class="fa-solid fa-ticket"></i></span> Tickets
+        </a>
+        <a href="/screen/usuario-perfil.html" class="nav-item" data-page="usuario-perfil">
+          <span class="nav-icon"><i class="fa-solid fa-face-smile"></i></span> Perfil
+        </a>
+        <a href="#" class="nav-item" data-page="chatbot">
+          <span class="nav-icon"><i class="fa-solid fa-robot"></i></span> ChatBot
+        </a>
+        <a href="#" class="nav-item" data-page="faq">
+          <span class="nav-icon"><i class="fa-regular fa-comments"></i></span> FAQ
+        </a>
+        <a href="#" class="nav-item" data-page="chat">
+          <span class="nav-icon"><i class="fa-solid fa-message"></i></span> Chat
+        </a>
+        <a href="#" class="nav-item" data-page="relatorio">
+          <span class="nav-icon"><i class="fa-solid fa-file"></i></span> Relatório
+        </a>
+        <a href="#" class="nav-item" data-page="usuarios">
+          <span class="nav-icon"><i class="fa-solid fa-user"></i></span> Usuários
+        </a>
+      </nav>
+
+      <nav class="nav nav-bottom">
+        <a href="#" class="nav-item" data-page="config">
+          <span class="nav-icon"><i class="fa-solid fa-gear"></i></span> Configurações
+        </a>
+        <a href="#" class="nav-item" data-page="config_avancadas">
+          <span class="nav-icon"><i class="fa-solid fa-gears"></i></span> Configurações avançadas
+        </a>
+        <a href="#" class="nav-item" data-page="ajuda">
+          <span class="nav-icon"><i class="fa-solid fa-circle-question"></i></span> Ajuda
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="icon_btn" aria-label="Notificações"><i class="fa-solid fa-bell"></i></button>
+        <div class="user_chip">
+          <i class="fa-solid fa-circle-user" style="color: rgb(138, 143, 156);"></i>
+          <span id="nomeTopo">Fulano de tal</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <h1 class="titulo_tickets">Tickets</h1>
+
+        <section class="painel_tickets">
+
+          <!-- Abas -->
+          <div class="abas_tickets">
+            <button type="button" class="aba ativa" data-aba="abertos">Abertos</button>
+            <button type="button" class="aba" data-aba="meus">Atribuídos a mim</button>
+          </div>
+
+          <!-- Tabela -->
+          <table class="tabela_tickets">
+            <thead>
+              <tr>
+                <th>ID do ticket</th>
+                <th>Motivo</th>
+                <th>Data de criação</th>
+                <th>Solicitante</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTickets">
+              <!-- linhas geradas pelo JS -->
+            </tbody>
+          </table>
+
+        </section>
+      </main>
+    </div>
+  </div>
+    <script src="/js/tickets.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2430;
+  --text-muted: #8a8f9c;
+  --accent: #4f6ef7;
+  --accent-soft: #eef1ff;
+  --radius: 12px;
+  --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.img_logo {
+  width: 60px;
+  height: 60px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-item.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+}
+
+/* ---------- Main ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 50px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.icon_btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.user_chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.content {
+  padding: 1px 30px 30px;
+}
+
+.titulo_tickets {
+  color: #7c3aed;
+  margin: 10px 0;
+}
+
+/* ---------- Painel de tickets ---------- */
+.painel_tickets {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 300px;
+}
+
+/* Abas */
+.abas_tickets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.aba {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 28px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: #f1f2f4;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.aba:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.aba.ativa {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Tabela */
+.tabela_tickets {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela_tickets th {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px;
+}
+
+.tabela_tickets td {
+  text-align: center;
+  font-size: 14px;
+  padding: 28px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabela_tickets tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+.tabela_tickets .solicitante_nome {
+  display: block;
+  font-weight: 600;
+}
+
+.tabela_tickets .solicitante_setor {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tabela_tickets .sem_resultado {
+  color: var(--text-muted);
+}
