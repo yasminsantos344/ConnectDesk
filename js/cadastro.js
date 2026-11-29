@@ -198,9 +198,9 @@ btn_proximo_planos.addEventListener("click", function(event) {
 });
 
 //Mostrar/esconder tabela conforme forma de pagamento
-const radiosFormaPag = document.querySelectorAll('input[name="modo_pagamento_assinatura"]');
+const radiosFormaPag = document.querySelectorAll('input[name="forma_pag"]');
 const opcaoCartao = document.getElementById("opcao_cartao");
-const tabelaCartao = document.getElementById("tabela-cartao");
+const tabelaCartao = document.getElementById("tabela_cartao");
 
 radiosFormaPag.forEach((radio) => {
     radio.addEventListener("change", () => {
@@ -283,28 +283,37 @@ function getParcelaSelecionada() {
     return select.value ? Number(select.value) : null;
 }
 
-// Lógica para mostrar o card de sucesso
-btn_finalizar_pagamento.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    const formaPagSelecionada = document.querySelector('input[name="modo_pagamento_assinatura"]:checked');
-
-    if(!formaPagSelecionada){
-        alert("Selecione uma forma de pagamento para continuar.");
-        return;
-    }
-
-    if(opcaoCartao.checked && Object.keys(dadosCartao).length === 0){
-        alert("Preencha e salve os dados do cartão antes de finalizar.");
-        return;
-    }
-});
-
 btn_voltar_pagamento.addEventListener("click", function(event) {
     event.preventDefault();
     form_pagamento.style.display = "none";
     form_planos.style.display = "block";
 });
+
+// Lógica para mostrar o card de sucesso
+btn_finalizar_pagamento.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const formaPagSelecionada = document.querySelector('input[name="forma_pag"]:checked');
+
+    if (!formaPagSelecionada) {
+        alert("Selecione uma forma de pagamento para continuar.");
+        return;
+    }
+
+    if (opcaoCartao.checked && Object.keys(dadosCartao).length === 0) {
+        alert("Preencha e salve os dados do cartão antes de finalizar.");
+        return;
+    }
+
+    successCard.classList.add("show");
+
+    setTimeout(() => {
+        successCard.classList.remove("show");
+         window.location.href ="/screen/login.html";
+    }, 4000);
+});
+
+
 
 
 

@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 
 session_start();
 
@@ -12,6 +12,7 @@ $email = $_SESSION['email_adm'];
 $nome_fantasia = $_SESSION['nome_fantasia_empresa'];
 
 ?>
+-->
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -36,22 +37,22 @@ $nome_fantasia = $_SESSION['nome_fantasia_empresa'];
       </div>
 
       <nav class="nav">
-        <a href="#" class="nav-item" data-page="dashboard">
+        <a href="/screen/dashboard.html" class="nav-item" data-page="dashboard">
           <span class="nav-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
         </a>
-        <a href="#" class="nav-item" data-page="tickets">
+        <a href="/screen/tickets.html" class="nav-item" data-page="tickets">
           <span class="nav-icon"><i class="fa-solid fa-ticket"></i></span> Tickets
         </a>
-        <a href="#" class="nav-item active" data-page="usuario_perfil">
+        <a href="/screen/usuario_perfil.html" class="nav-item active" data-page="usuario_perfil">
           <span class="nav-icon"><i class="fa-solid fa-face-smile"></i></span> Perfil
         </a>
-        <a href="#" class="nav-item" data-page="chatbot">
+        <a href="/screen/chatbot.html" class="nav-item" data-page="chatbot">
           <span class="nav-icon"><i class="fa-solid fa-robot"></i></span> ChatBot
         </a>
-        <a href="#" class="nav-item" data-page="faq">
+        <a href="/screen/faq.html" class="nav-item" data-page="faq">
           <span class="nav-icon"><i class="fa-regular fa-comments"></i></span> FAQ
         </a>
-        <a href="#" class="nav-item" data-page="chat">
+        <a href="/screen/chat.html" class="nav-item" data-page="chat">
           <span class="nav-icon"><i class="fa-solid fa-message"></i></span> Chat
         </a>
         <a href="#" class="nav-item" data-page="relatorio">
@@ -84,7 +85,7 @@ $nome_fantasia = $_SESSION['nome_fantasia_empresa'];
         <div class="user-chip">
           <i class="fa-solid fa-circle-user" style="color: rgb(138, 143, 156);"></i>
             <span id="nomeTopo">
-                <?php echo $nome_fantasia; ?>
+                Perfil Usuário
             </span>
         </div>
       </header>
@@ -95,7 +96,7 @@ $nome_fantasia = $_SESSION['nome_fantasia_empresa'];
         <!-- dados do usuário -->
         <section class="card-de-perfil">
             <h1 class="nome-do-perfil" id="nomePerfil">
-                <?php echo $nome_fantasia; ?>
+                Fulana
             </h1>
             <p class="cargo">Administrador</p>
             <i class="fa-solid fa-circle-user icone-perfil"></i>
@@ -104,24 +105,24 @@ $nome_fantasia = $_SESSION['nome_fantasia_empresa'];
         <!-- informações pessoais -->
         <section class="card info-card">
           <div class="info-card-header">
-            <h2>Corporative Information</h2>
+            <h2>Informações Corporativas</h2>
             <button class="icon-btn edit-btn" id="editBtn" aria-label="Editar informações"><i class="fa-solid fa-pen-to-square"></i></button>
           </div>
 
           <form id="infoForm" class="info-grid">
             <div class="field">
               <label for="empresa">Empresa</label>
-             <input type="text" id="empresa" name="empresa" value="<?php echo $nome_fantasia; ?>" disabled>
+             <input type="text" id="empresa" name="empresa" value="Empresa" disabled>
             </div>
 
             <div class="field">
               <label for="userId">ID</label>
-              <input type="text" id="userId" name="userId" value="<?php echo $id; ?>" disabled>
+              <input type="text" id="userId" name="userId" value="15966" disabled>
             </div>
             
             <div class="field">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" value="<?php echo $email; ?>" disabled>
+              <input type="email" id="email" name="email" value="Fulana@terra.com.br" disabled>
             </div>
 
             <div class="form-actions" id="formActions" hidden>
