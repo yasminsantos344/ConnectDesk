@@ -1,0 +1,419 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2430;
+  --text-muted: #8a8f9c;
+  --accent: #4f6ef7;
+  --accent-soft: #eef1ff;
+  --roxo: #5e60ce;
+  --chat-fundo: #9b91c9;
+  --chat-topo: #8c82bd;
+  --radius: 12px;
+  --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Nesta tela a página ocupa exatamente a altura da janela,
+   e só a lista e as mensagens rolam */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.logo {
+  font-size: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.img_logo {
+  width: 60px;
+  height: 60px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-item.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+}
+
+/* ---------- Main ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.topbar {
+  height: 50px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.icon_btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.user_chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 20px 24px;
+}
+
+/* ---------- Layout de 3 colunas ---------- */
+.layout_chat {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 280px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* ---------- Coluna 1: lista ---------- */
+.coluna_lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+
+.busca_chamado {
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid #b8bcc4;
+  border-radius: 999px;
+  background: #fafafa;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.busca_chamado:focus {
+  border-color: var(--roxo);
+}
+
+.lista_chamados {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item_chamado {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  transition: 0.2s;
+}
+
+.item_chamado:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.item_chamado.ativo {
+  background: #dcdde1;
+}
+
+.item_linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.item_nome {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item_hora {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.item_previa {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lista_vazia {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Coluna 2: conversa ---------- */
+.painel_conversa {
+  background: var(--chat-fundo);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.conversa_topo {
+  background: var(--chat-topo);
+  padding: 16px 20px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.conversa_topo h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.area_mensagens {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bolha {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.bolha_texto {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.bolha_hora {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.bolha.recebida {
+  align-self: flex-start;
+  background: #ffffff;
+  border-bottom-left-radius: 0;
+}
+
+.bolha.enviada {
+  align-self: flex-end;
+  background: #dcdcdc;
+  border-bottom-right-radius: 0;
+}
+
+.mensagem_vazia {
+  margin: auto;
+  font-size: 13px;
+  color: #fff;
+  opacity: 0.85;
+}
+
+/* Barra de digitar */
+.barra_mensagem {
+  margin: 14px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.barra_mensagem input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.icone_barra {
+  border: none;
+  background: none;
+  color: #555;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.icone_barra:hover {
+  color: var(--roxo);
+}
+
+.btn_enviar {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--roxo);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn_enviar:hover {
+  background: #4b4db3;
+}
+
+/* ---------- Coluna 3: detalhes ---------- */
+.coluna_detalhes {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.detalhe_titulo {
+  margin: 10px 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+  color: #4a4d57;
+}
+
+.card_detalhe {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card_nivel {
+  min-height: 110px;
+  justify-content: center;
+}
+
+.linha_detalhe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.detalhe_rotulo {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.detalhe_valor {
+  font-size: 14px;
+}
+
+.detalhe_valor.prazo {
+  color: #ef6b6b;
+}
+
+@media (max-width: 1000px) {
+  .layout_chat {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .coluna_detalhes {
+    display: none;
+  }
+}

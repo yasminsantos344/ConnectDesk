@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+
+    <link rel="stylesheet" href="/css/chat.css">
+
+    <script src="https://kit.fontawesome.com/4b7f2b17a4.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="/assets/logo.png" class="img_logo">
+      </div>
+
+      <nav class="nav">
+        <a href="/screen/dashboard.html" class="nav-item" data-page="dashboard">
+          <span class="nav-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
+        </a>
+        <a href="/screen/tickets.html" class="nav-item" data-page="tickets">
+          <span class="nav-icon"><i class="fa-solid fa-ticket"></i></span> Tickets
+        </a>
+        <a href="/screen/usuario_perfil.html" class="nav-item" data-page="usuario-perfil">
+          <span class="nav-icon"><i class="fa-solid fa-face-smile"></i></span> Perfil
+        </a>
+        <a href="/screen/chatbot.html" class="nav-item" data-page="chatbot">
+          <span class="nav-icon"><i class="fa-solid fa-robot"></i></span> ChatBot
+        </a>
+        <a href="/screen/faq.html" class="nav-item" data-page="faq">
+          <span class="nav-icon"><i class="fa-regular fa-comments"></i></span> FAQ
+        </a>
+        <a href="/screen/chat.html" class="nav-item active" data-page="chat">
+          <span class="nav-icon"><i class="fa-solid fa-message"></i></span> Chat
+        </a>
+        <a href="#" class="nav-item" data-page="relatorio">
+          <span class="nav-icon"><i class="fa-solid fa-file"></i></span> Relatório
+        </a>
+        <a href="#" class="nav-item" data-page="usuarios">
+          <span class="nav-icon"><i class="fa-solid fa-user"></i></span> Usuários
+        </a>
+      </nav>
+
+      <nav class="nav nav-bottom">
+        <a href="#" class="nav-item" data-page="config">
+          <span class="nav-icon"><i class="fa-solid fa-gear"></i></span> Configurações
+        </a>
+        <a href="#" class="nav-item" data-page="config_avancadas">
+          <span class="nav-icon"><i class="fa-solid fa-gears"></i></span> Configurações avançadas
+        </a>
+        <a href="#" class="nav-item" data-page="ajuda">
+          <span class="nav-icon"><i class="fa-solid fa-circle-question"></i></span> Ajuda
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="icon_btn" aria-label="Notificações"><i class="fa-solid fa-bell"></i></button>
+        <div class="user_chip">
+          <i class="fa-solid fa-circle-user" style="color: rgb(138, 143, 156);"></i>
+          <span id="nomeTopo">Fulano de tal</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="layout_chat">
+
+          <!-- Coluna 1: busca + lista de chamados -->
+          <section class="coluna_lista">
+            <input type="search" id="buscaChamado" class="busca_chamado"
+                   placeholder="Pesquise um chamado" aria-label="Pesquisar chamado" autocomplete="off">
+
+            <div id="listaChamados" class="lista_chamados"></div>
+          </section>
+
+          <!-- Coluna 2: conversa -->
+          <section class="painel_conversa">
+            <header class="conversa_topo">
+              <h2 id="conversaTitulo"></h2>
+            </header>
+
+            <div id="areaMensagens" class="area_mensagens" aria-live="polite"></div>
+
+            <form id="formMensagem" class="barra_mensagem" autocomplete="off">
+              <input type="text" id="campoMensagem" placeholder="Digite sua mensagem" aria-label="Mensagem">
+
+              <button type="button" class="icone_barra" aria-label="Emoji">
+                <i class="fa-regular fa-face-smile"></i>
+              </button>
+              <button type="button" class="icone_barra" aria-label="Anexar arquivo">
+                <i class="fa-solid fa-paperclip"></i>
+              </button>
+              <button type="submit" class="btn_enviar" aria-label="Enviar mensagem">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </section>
+
+          <!-- Coluna 3: detalhes do chamado -->
+          <aside class="coluna_detalhes">
+            <h2 id="detalheTitulo" class="detalhe_titulo"></h2>
+
+            <div class="card_detalhe">
+              <div class="linha_detalhe">
+                <span class="detalhe_rotulo">Abertura</span>
+                <span id="detalheAbertura" class="detalhe_valor"></span>
+              </div>
+              <div class="linha_detalhe">
+                <span class="detalhe_rotulo">Prazo</span>
+                <span id="detalhePrazo" class="detalhe_valor prazo"></span>
+              </div>
+            </div>
+
+            <div class="card_detalhe card_nivel">
+              <div class="linha_detalhe">
+                <span class="detalhe_rotulo">Nível</span>
+                <span id="detalheNivel" class="detalhe_valor"></span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+    <script src="/js/chat.js"></script>
+</body>
+</html>
