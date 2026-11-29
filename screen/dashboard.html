@@ -24,7 +24,7 @@
         <a href="/screen/dashboard.html" class="nav-item active" data-page="dashboard">
           <span class="nav-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
         </a>
-        <a href="#" class="nav-item" data-page="tickets">
+        <a href="/screen/tickets.html" class="nav-item" data-page="tickets">
           <span class="nav-icon"><i class="fa-solid fa-ticket"></i></span> Tickets
         </a>
         <a href="/screen/usuario-perfil.html" class="nav-item " data-page="usuario-perfil">
@@ -77,24 +77,24 @@
       <main class="content">
             
         <div class="cards_resumo">
-            <div class="card_resumo">
+            <div class="card_resumo" data-filtro="todos">
                 <p class="card_resumo_label"> Total de chamados <small>(mês)</small></p>
-                <p class="card_resumo_valor">1248</p>
+                <p class="card_resumo_valor" id="cardTotal">1248</p>
             </div>
 
-            <div class="card_resumo">
+            <div class="card_resumo" data-filtro="aberto">
                 <p class="card_resumo_label">Chamados abertos</p>
-                <p class="card_resumo_valor">87</p>
+                <p class="card_resumo_valor" id="cardAbertos">87</p>
             </div>
 
-            <div class="card_resumo">
+            <div class="card_resumo" data-filtro="andamento">
                 <p class="card_resumo_label"> Chamados em andamento</p>
-                <p class="card_resumo_valor">156</p>
+                <p class="card_resumo_valor" id="cardAndamento">156</p>
             </div>
 
-            <div class="card_resumo">
+            <div class="card_resumo" data-filtro="resolvido">
                 <p class="card_resumo_label"> Chamados resolvidos</p>
-                <p class="card_resumo_valor">1005</p>
+                <p class="card_resumo_valor" id="cardResolvidos">1005</p>
             </div>
         </div>
       
@@ -112,22 +112,8 @@
                         <th>Abertura</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Motivo A</td>
-                        <td>01/02/2026</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Motivo B</td>
-                        <td>02/02/2026</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Motivo C</td>
-                        <td>03/02/2026</td>
-                    </tr>
+                <tbody id="corpoBacklog">
+                    <!-- linhas geradas pelo JS -->
                 </tbody>
             </table>
           </section>
@@ -136,28 +122,28 @@
           <aside class="resumo_lateral">
             <div class="resumo_item">
               <span class="resumo_label">Finalizados:</span>
-              <span class="resumo_valor">92</span>
+              <span class="resumo_valor" id="resumoFinalizados">92</span>
             </div>
 
             <div class="resumo_item">
               <span class="resumo_label">Violados:</span>
-              <span class="resumo_valor">8</span>
+              <span class="resumo_valor" id="resumoViolados">8</span>
             </div>
 
             <div class="resumo_item resumo_item_texto">
               <span class="resumo_label">Tempo médio de resposta</span>
-              <span class="resumo_valor">18 min</span>
+              <span class="resumo_valor" id="resumoTempoResposta">18 min</span>
             </div>
 
             <div class="resumo_item resumo_item_texto">
-            <span class="resumo_label">Tempo médio de resolução</span>
-            <span class="resumo_valor">5h 42min</span>
+              <span class="resumo_label">Tempo médio de resolução</span>
+              <span class="resumo_valor" id="resumoTempoResolucao">5h 42min</span>
             </div>
           </aside>
         </div>
       </main>
     </div>
   </div>
-    <script src="/js/dashboard.js"></Script>
+    <script src="/js/dashboard.js"></script>
 </body>
 </html>
