@@ -1,0 +1,360 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2430;
+  --text-muted: #8a8f9c;
+  --accent: #4f6ef7;
+  --accent-soft: #eef1ff;
+  --roxo: #5e60ce;
+  --radius: 12px;
+  --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; }
+
+/* garante que o atributo hidden sempre esconde, mesmo com outras regras de display */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.img_logo {
+  width: 60px;
+  height: 60px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-item.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+}
+
+/* ---------- Main ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 50px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.icon_btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.user_chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+/* ---------- Layout de 2 colunas ---------- */
+.layout_faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- Formulário ---------- */
+.coluna_form {
+  margin-top: 4.5rem;
+}
+
+.card_form {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 24px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.campo_faq {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.campo_faq label {
+  font-size: 13px;
+  padding-top: 8px;
+}
+
+.campo_faq input,
+.campo_faq textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #c8cbd0;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.campo_faq textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.campo_faq input::placeholder,
+.campo_faq textarea::placeholder {
+  color: #a0a4ab;
+}
+
+.campo_faq input:focus,
+.campo_faq textarea:focus {
+  border-color: var(--roxo);
+}
+
+.campo_faq .erro {
+  border-color: #e5484d;
+  background: #fff5f5;
+}
+
+.acoes_form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn_salvar {
+  padding: 7px 44px;
+  border: none;
+  border-radius: 999px;
+  background: var(--roxo);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn_salvar:hover {
+  background: #4b4db3;
+}
+
+.btn_cancelar {
+  padding: 7px 18px;
+  border: 1px solid #c8cbd0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn_cancelar:hover {
+  border-color: var(--roxo);
+  color: var(--roxo);
+}
+
+.mensagem_status {
+  margin: 14px 0 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.mensagem_status.sucesso { color: #1f9d55; }
+.mensagem_status.falha   { color: #e5484d; }
+
+/* ---------- Lista de perguntas ---------- */
+.lista_faq {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq_item {
+  position: relative;
+  background: #fafafa;
+  border-radius: 6px;
+  padding: 6px 12px 6px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.faq_item.em_edicao {
+  outline: 2px solid var(--roxo);
+}
+
+.faq_topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.faq_pergunta {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.faq_pergunta:hover {
+  color: var(--roxo);
+}
+
+.faq_menu_btn {
+  border: none;
+  background: none;
+  color: #666;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.faq_menu_btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.faq_menu {
+  position: absolute;
+  top: 46px;
+  right: 12px;
+  z-index: 10;
+  min-width: 130px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.faq_menu button {
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.faq_menu button:hover {
+  background: var(--accent-soft);
+}
+
+.faq_menu .acao_excluir {
+  color: #e5484d;
+}
+
+.faq_resposta {
+  margin: 0;
+  padding: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4a4d57;
+  overflow-wrap: anywhere;
+}
+
+.lista_vazia {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .layout_faq {
+    grid-template-columns: 1fr;
+  }
+
+  .coluna_form {
+    margin-top: 0;
+  }
+}
